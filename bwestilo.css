@@ -19656,7 +19656,8 @@ body.light-mode .bw-logbook {
 .bw-grim-tab.active { background: var(--color-bold-100); color: var(--color-text-100); }
 .bw-grim-path { display: flex; flex-flow: column; gap: 22px; padding: 18px; border-radius: 5px; background: var(--mode-opacity-50); }
 .bw-grim-intro, .bw-grim-block { line-height: 1.6; }
-.bw-grim-intro p, .bw-grim-block > p, .bw-grim-step-body p, .bw-grim-inline p { margin: 0 0 8px; }
+.bw-grimorio .bw-grim-intro p, .bw-grimorio .bw-grim-block > p, .bw-grimorio .bw-grim-step-body p, .bw-grimorio .bw-grim-inline p { margin: 0 0 12px !important; }
+.bw-grimorio .bw-grim-intro p:last-child, .bw-grimorio .bw-grim-block > p:last-child, .bw-grimorio .bw-grim-step-body p:last-child, .bw-grimorio .bw-grim-inline p:last-child { margin-bottom: 0 !important; }
 .bw-grim-block-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 2px solid var(--mode-back-80); }
 .bw-grim-block-icon { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--color-bold-100); color: var(--color-text-100); font-size: 13px; }
 .bw-grim-block-title { font-family: var(--font-complemntary); font-size: 22px; line-height: 1; text-transform: uppercase; }
@@ -19949,7 +19950,7 @@ body.light-mode .bw-logbook {
 
 .bw-dataadmin-tags {
   display: flex;
-  flex: 0 1 auto;
+  flex: 0 0 180px;
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: 4px;
@@ -19972,6 +19973,12 @@ body.light-mode .bw-logbook {
 
 .bw-dataadmin-row {
   hyphens: none;
+}
+
+@media (max-width: 600px) {
+  .bw-dataadmin-tags {
+    flex-basis: auto;
+  }
 }
 
 .bw-dataadmin-tag.state {
@@ -21131,3 +21138,13 @@ body.light-mode .bw-logbook {
   .bw-adviento .bw-adviento-puerta { transition: none; }
   .bw-adviento .bw-adviento-puerta.abierta:hover { transform: none; }
 }
+
+/* Grimorio: equipos y tiendas */
+.find-jobs { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 8px; margin: 8px 0 12px; }
+.find-jobs place { gap: 7px; padding: 10px 12px; border-radius: 5px; background: var(--mode-opacity-50); }
+.find-jobs place label:before { content: none; }
+.find-jobs place label { width: fit-content; padding: 3px 8px; border-radius: 3px; background: var(--strong, var(--color-bold-100)); font: var(--style-link); font-size: 10px; letter-spacing: .5px; color: var(--color-text-100); text-shadow: 1px 1px 1px var(--color-complementary-100); cursor: default; }
+.find-jobs place location { gap: 4px; }
+.find-jobs place location p { margin: 0; padding: 3px 7px; border-radius: 3px; background: var(--mode-back-100); font: 400 9px/1.3 var(--font-code) !important; letter-spacing: .3px; color: var(--mode-back-60); }
+.find-jobs place location p:not(:last-child):after { content: none; }
+.find-jobs place description { font-size: 12px; line-height: 1.5; text-align: justify; hyphens: auto; }
