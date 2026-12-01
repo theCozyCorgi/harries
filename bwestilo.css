@@ -18699,6 +18699,7 @@ body.light-mode .bw-logbook {
   text-transform: uppercase;
   color: var(--color-text-100);
   text-shadow: 1px 1px 1px var(--color-complementary-100);
+  font-weight: lighter;
 }
 
 .bw-spell-meta {
