@@ -19662,16 +19662,16 @@ body.light-mode .bw-logbook {
 }
 
 /* GRIMORIO Y CODEX */
-.bw-grimorio { max-width: 1000px; margin: 0 auto; display: flex; flex-flow: column; gap: 14px; font: var(--style-primary); font-size: 13px; color: var(--mode-text-100); }
+.bw-grimorio { --grim-module: color-mix(in oklab, var(--mode-back-80) 25%, var(--mode-back-100)); max-width: 1000px; margin: 0 auto; display: flex; flex-flow: column; gap: 14px; font: var(--style-primary); font-size: 13px; color: var(--mode-text-100); }
 .bw-grim-head { display: flex; flex-flow: column; align-items: center; gap: 6px; padding: 20px 0 6px; text-align: center; }
 .bw-grim-title { font-family: var(--font-bold); font-size: 56px; line-height: 1; letter-spacing: 1px; text-transform: uppercase; color: var(--mode-back-60); }
 .bw-grim-sub { font: var(--style-link); letter-spacing: .5px; text-transform: uppercase; color: var(--mode-back-60); }
-.bw-grimorio .bw-wiki-search { margin: 0; }
+.bw-grimorio .bw-wiki-search { margin: 0; background: var(--grim-module); }
 .bw-grim-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
 .bw-grim-tabs > .bw-grim-tab { flex: 1 1 150px; white-space: nowrap; }
-.bw-grim-tab { display: flex; align-items: center; justify-content: center; gap: 8px; height: 38px; border: none; border-radius: 5px; background: var(--mode-back-100); font: var(--style-link); letter-spacing: 1px; text-transform: uppercase; color: var(--mode-back-60); cursor: pointer; }
+.bw-grim-tab { display: flex; align-items: center; justify-content: center; gap: 8px; height: 38px; border: none; border-radius: 5px; background: var(--grim-module); font: var(--style-link); letter-spacing: 1px; text-transform: uppercase; color: var(--mode-back-60); cursor: pointer; }
 .bw-grim-tab.active { background: var(--color-bold-100); color: var(--color-text-100); }
-.bw-grim-path { display: flex; flex-flow: column; gap: 22px; padding: 18px; border-radius: 5px; background: var(--mode-opacity-50); }
+.bw-grim-path { display: flex; flex-flow: column; gap: 22px; padding: 18px; border-radius: 5px; background: var(--grim-module); }
 .bw-grim-intro, .bw-grim-block { line-height: 1.6; }
 .bw-grimorio .bw-grim-intro p, .bw-grimorio .bw-grim-block > p, .bw-grimorio .bw-grim-step-body p, .bw-grimorio .bw-grim-inline p { margin: 0 0 12px !important; }
 .bw-grimorio .bw-grim-intro p:last-child, .bw-grimorio .bw-grim-block > p:last-child, .bw-grimorio .bw-grim-step-body p:last-child, .bw-grimorio .bw-grim-inline p:last-child { margin-bottom: 0 !important; }
@@ -19733,7 +19733,7 @@ body.light-mode .bw-logbook {
 .bw-grim-year b { font-family: var(--font-code); font-size: 11px; font-weight: 500; }
 .bw-grim-houses { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px; margin: 6px 0 10px; }
 .bw-grim-house { display: flex; flex-flow: column; gap: 6px; padding: 12px; border-radius: 5px; background: color-mix(in oklab, var(--strong) 18%, var(--mode-back-100)); }
-.bw-grim-house-name { width: fit-content; padding: 3px 9px; border-radius: 3px; background: var(--strong); font-family: var(--font-complemntary); font-size: 18px; line-height: 1.1; text-transform: uppercase; color: var(--color-text-100); }
+.bw-grim-house-name { width: fit-content; padding: 3px 8px; border-radius: 3px; background: var(--strong); font: var(--style-link); font-size: 10px; letter-spacing: .5px; text-transform: uppercase; color: var(--color-text-100); text-shadow: 1px 1px 1px var(--color-complementary-100); }
 .bw-grim-house p { margin: 0; font-size: 12px; line-height: 1.5; }
 .bw-grim-hidden { display: none !important; }
 .bw-grim-searching .bw-grim-tab { opacity: .5; }
