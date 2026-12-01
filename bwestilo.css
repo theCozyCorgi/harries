@@ -21162,6 +21162,6 @@ body.light-mode .bw-logbook {
 .find-jobs place label:before { content: none; }
 .find-jobs place label { width: fit-content; padding: 3px 8px; border-radius: 3px; background: var(--strong, var(--color-bold-100)); font: var(--style-link); font-size: 10px; letter-spacing: .5px; color: var(--color-text-100); text-shadow: 1px 1px 1px var(--color-complementary-100); cursor: default; }
 .find-jobs place location { align-items: flex-start; gap: 4px; }
-.find-jobs place location p { margin: 0 !important; padding: 3px 7px; border-radius: 3px; background: var(--mode-back-100); font: 400 9px/1.3 var(--font-code) !important; letter-spacing: .3px; color: var(--mode-back-60); }
+.bw-grimorio .find-jobs place location p, .find-jobs place location p { margin: 0 !important; padding: 3px 7px; border-radius: 3px; background: var(--mode-back-100); font: 400 9px/1.3 var(--font-code) !important; letter-spacing: .3px; color: var(--mode-back-60); }
 .find-jobs place location p:not(:last-child):after { content: none; }
 .find-jobs place description { font-size: 12px; line-height: 1.5; text-align: justify; hyphens: auto; }
