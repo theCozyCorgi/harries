@@ -14835,9 +14835,26 @@ body.light-mode .bw-logbook {
   overflow: hidden;
   padding: 18px 26px 52px;
   border: none;
-  background: none;
+  background: var(--mode-opacity-50);
   font-size: 13px;
   line-height: 1.65;
+}
+
+.bw-table .rol-data:after {
+  content: none;
+}
+
+.bw-table .rol-content:before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 40px;
+  background: var(--mode-opacity-50);
+  -webkit-mask: var(--table-wave) center / 100% 100% no-repeat;
+  mask: var(--table-wave) center / 100% 100% no-repeat;
 }
 
 .bw-table .rol-content:after {
