@@ -16040,6 +16040,11 @@ body.light-mode .bw-logbook {
   line-height: 1.6;
 }
 
+.bw-table.table-announce .search-icon .search-info {
+  padding: 12px 14px;
+  border-radius: 6px;
+}
+
 .bw-table .search-icon .search-info a {
   color: var(--table-accent);
   font-weight: 500;
@@ -19918,6 +19923,7 @@ body.light-mode .bw-logbook {
   display: flex;
   flex-flow: column;
   gap: 4px;
+  contain: inline-size;
 }
 
 .bw-dataadmin-item {
@@ -19967,7 +19973,8 @@ body.light-mode .bw-logbook {
 
 .bw-dataadmin-tags {
   display: flex;
-  flex: 0 0 180px;
+  flex: 0 1 180px;
+  min-width: 0;
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: 4px;
