@@ -14835,7 +14835,7 @@ body.light-mode .bw-logbook {
   overflow: hidden;
   padding: 18px 26px 52px;
   border: none;
-  background: var(--mode-opacity-50);
+  background: var(--mode-back-100);
   font-size: 13px;
   line-height: 1.65;
 }
