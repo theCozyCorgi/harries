@@ -18784,9 +18784,7 @@ body.light-mode .bw-logbook {
   width: auto;
   height: auto;
   margin: 0;
-  font: inherit;
   text-transform: none;
-  text-align: left;
 }
 
 .bw-spell-facts {
