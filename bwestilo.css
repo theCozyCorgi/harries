@@ -18833,7 +18833,7 @@ body.light-mode .bw-logbook {
   display: flex;
   flex-flow: column;
   margin: auto 0 0;
-  text-align: left;
+  font-weight: normal;
 }
 
 .bw-spell .action-results line {
