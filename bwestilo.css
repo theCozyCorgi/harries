@@ -1441,7 +1441,7 @@ h5 {
   text-transform: uppercase;
   font-size: 54px;
   color: var(--color-bold-100);
-  text-shadow: 1px 1px var(--mode-back-100);
+  text-shadow: 1px 1px var(--color-opacity-50);
   font-weight: lighter;
   line-height: 70%;
   text-align: center;
