@@ -38,6 +38,25 @@ const DBModule = (function () {
 
     const delay = ms => new Promise(res => setTimeout(res, ms));
 
+    const RETRY_WAITS = [15000, 30000, 60000];
+    let pendingTopics = [];
+
+    async function fetchPage(url) {
+        for (let i = 0; ; i++) {
+            try {
+                return await $.get(url);
+            } catch (xhr) {
+                if (!xhr || xhr.status !== 429 || i >= RETRY_WAITS.length) throw xhr;
+                console.warn(`[DBModule] 429 en ${url}: reintento ${i + 1}/${RETRY_WAITS.length} en ${RETRY_WAITS[i] / 1000} s`);
+                await delay(RETRY_WAITS[i]);
+            }
+        }
+    }
+
+    function describeError(e) {
+        return e && e.status !== undefined ? `HTTP ${e.status}` : (e && e.message) || String(e);
+    }
+
     // === CANDADO DE ESCANEO (una sola pestaña escanea a la vez) ===
     // La clave no empieza con "blackwave_" porque init borra esas claves viejas
     const SCAN_LOCK_KEY = 'bwdb_scan_lock';
@@ -373,7 +392,7 @@ const DBModule = (function () {
     async function scanForum(url, forumName, forceRescan = false) {
         if (!url) return;
         await delay(2500); // Respiro al servidor para evitar el Error 429
-        const response = await $.get(url);
+        const response = await fetchPage(url);
         const $data = $(response);
         // El bloque del header_table ("Memos & Guías": anuncios globales, anuncios y fijos) sale como
         // .topicslist.announcement y se repite en cada foro: no es rol, así que no se lee.
@@ -456,8 +475,13 @@ const DBModule = (function () {
                     const savedReplyCount = dynamicTopic.replyCount;
                     // Igual que en la lectura completa: null mientras lee, así un corte a la mitad obliga a releerlo
                     dynamicTopic.replyCount = null;
-                    await scanNewTopicPosts(fullUrl, $link.text(), savedReplyCount);
-                    dynamicTopic.replyCount = liveReplyCount;
+                    try {
+                        await scanNewTopicPosts(fullUrl, $link.text(), savedReplyCount);
+                        dynamicTopic.replyCount = liveReplyCount;
+                    } catch (e) {
+                        pendingTopics.push($link.text());
+                        console.warn(`[DBModule] Quedó pendiente "${$link.text()}" (${describeError(e)}): se relee en la próxima corrida.`);
+                    }
                     DBModule.save();
                 } else {
                     console.log(`Analizando tema: ${$link.text()}`);
@@ -471,8 +495,13 @@ const DBModule = (function () {
                         replyCount: null,
                         posts: []
                     };
-                    await scanTopicPosts(fullUrl, $link.text());
-                    dynamicData.topics[topicKey].replyCount = liveReplyCount;
+                    try {
+                        await scanTopicPosts(fullUrl, $link.text());
+                        dynamicData.topics[topicKey].replyCount = liveReplyCount;
+                    } catch (e) {
+                        pendingTopics.push($link.text());
+                        console.warn(`[DBModule] Quedó pendiente "${$link.text()}" (${describeError(e)}): se relee en la próxima corrida.`);
+                    }
                     // Se guarda tema por tema, no al final de la zona: si no, cada página nueva arrancaba la zona desde
                     // cero, repetía los mismos pedidos y Foroactivo terminaba cortando con 429 a quien no tenía caché
                     DBModule.save();
@@ -522,7 +551,7 @@ const DBModule = (function () {
         // /r<post> lleva directo a la página de ese post, sin hacer la cuenta de p40
         const ultimo = topic.posts[topic.posts.length - 1].url;
         await delay(3000);
-        let $data = $(await $.get('/' + ultimo));
+        let $data = $(await fetchPage('/' + ultimo));
 
         // Si ese post ya no está (lo borraron), se calcula la página por la cantidad de respuestas guardada.
         // Si esa página no trae ningún post guardado (se borraron otros y todo se corrió hacia atrás), retrocede una.
@@ -533,7 +562,7 @@ const DBModule = (function () {
             let start = Math.floor(savedReplyCount / POSTS_PER_PAGE) * POSTS_PER_PAGE;
             while (true) {
                 await delay(3000);
-                $data = $(await $.get(topicPageUrl(url, start)));
+                $data = $(await fetchPage(topicPageUrl(url, start)));
                 if (start === 0 || pagePostIds($data).some(id => id !== primero && conocidos.has(id))) break;
                 start -= POSTS_PER_PAGE;
             }
@@ -547,7 +576,7 @@ const DBModule = (function () {
     async function scanTopicPosts(url, originalTitle) {
         if (!url) return;
         await delay(3000);
-        const response = await $.get(url);
+        const response = await fetchPage(url);
         const $data = $(response);
 
         const topicKey = extractTopicKey(url);
@@ -811,7 +840,7 @@ const DBModule = (function () {
                 const $note = $('<note>Iniciando actualización...</note>');
                 $updateBox.append($note);
 
-                await self.fullSweep(function (mensajeProgreso) {
+                const result = await self.fullSweep(function (mensajeProgreso) {
                     console.log("%c[DBModule Progress] " + mensajeProgreso, "color: cyan;");
 
                     let textoLimpio = mensajeProgreso
@@ -821,9 +850,12 @@ const DBModule = (function () {
                     $note.text(textoLimpio);
                 }, wipe);
 
-                $note.text('¡Actualización completada con éxito!');
+                const pendientes = result.pendingTopics.length + result.pendingForums.length;
+                $note.text(pendientes
+                    ? `Actualización terminada. ${pendientes} pendiente(s) por exceso de pedidos: se completan en la próxima actualización.`
+                    : '¡Actualización completada con éxito!');
                 $buttons.prop('disabled', false).removeClass('disabled').css({ opacity: 1, cursor: 'pointer' });
-                setTimeout(() => location.reload(), 1500);
+                setTimeout(() => location.reload(), pendientes ? 5000 : 1500);
             });
 
             // 6. Devolvemos el widget completamente funcional
@@ -940,6 +972,8 @@ const DBModule = (function () {
             }
 
             this.resetIndex();
+            pendingTopics = [];
+            const pendingForums = [];
             let currentIndex = 0;
 
             while (currentIndex < forums.length) {
@@ -950,7 +984,12 @@ const DBModule = (function () {
                     console.log(`%c[Barrido ${currentIndex + 1}/${forums.length}] Procesando foro: ${currentForum.name}...`, "color: cyan;");
                 }
 
-                await scanForum(currentForum.path, currentForum.name);
+                try {
+                    await scanForum(currentForum.path, currentForum.name);
+                } catch (e) {
+                    pendingForums.push(currentForum.name);
+                    console.warn(`[DBModule] No se pudo leer el listado de ${currentForum.name} (${describeError(e)}): sigue con la próxima zona.`);
+                }
 
                 currentIndex++;
                 localStorage.setItem(INDEX_KEY, currentIndex);
@@ -963,6 +1002,10 @@ const DBModule = (function () {
                 console.log("%c[DBModule] ¡BARRIDO COMPLETO FINALIZADO!", "color: lime; font-size: 16px;");
                 console.log("Escribe DBModule.exportData() para sacar la copia.");
             }
+            if (pendingTopics.length || pendingForums.length) {
+                console.warn('[DBModule] Quedaron pendientes:', { temas: pendingTopics, zonas: pendingForums });
+            }
+            return { pendingTopics: pendingTopics.slice(), pendingForums };
         },
 
         // Solo lo cerrado que ya está archivado en el worker (temas y dados cerrados), sin la caché
