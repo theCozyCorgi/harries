@@ -15584,47 +15584,33 @@ body.light-mode .bw-logbook {
 
 .bw-mission-reqs {
   display: flex;
-  flex-flow: column;
-  margin-top: 4px;
-  padding: 4px 0;
-  border-radius: 4px;
-  background: var(--mode-opacity-50);
-  counter-reset: req;
+  flex-wrap: wrap;
+  align-self: end;
+  gap: 6px;
+  margin-top: 6px;
 }
 
 .bw-mission-reqs req {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 4px 12px;
+  gap: 8px;
+  padding: 4px 11px;
+  border-radius: 99px;
+  background: var(--mode-opacity-50);
   font: var(--style-primary);
   font-size: 12px;
-  line-height: 1.45;
+  line-height: 1.4;
   color: var(--mode-text-100);
-  counter-increment: req;
-}
-
-.bw-mission-noreqs req:before {
-  content: none;
 }
 
 .bw-mission-noreqs req {
   color: var(--mode-back-60);
 }
 
-.bw-mission-reqs req:before {
-  content: counter(req, decimal-leading-zero) ".";
-  flex: none;
-  font-family: var(--font-code);
-  font-size: 11px;
-  color: var(--table-accent);
-}
-
 .bw-req-icons {
-  display: flex;
+  display: inline-flex;
   flex: none;
-  gap: 6px;
-  margin-left: auto;
+  gap: 5px;
   font-size: 12px;
   color: var(--post-user);
 }
