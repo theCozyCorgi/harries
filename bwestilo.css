@@ -15449,6 +15449,10 @@ body.light-mode .bw-logbook {
   color: var(--post-user);
 }
 
+.bw-mission-legend i.fa-xmark {
+  color: var(--table-accent);
+}
+
 .bw-mission {
   overflow: hidden;
   border-radius: 6px;
