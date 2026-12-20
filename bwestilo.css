@@ -15453,6 +15453,11 @@ body.light-mode .bw-logbook {
   color: var(--table-accent);
 }
 
+.bw-mission-legend i.fa-triangle-exclamation,
+.bw-mission-full.bw-mission-last i {
+  color: var(--validation-warning, #b09b5e);
+}
+
 .bw-mission {
   overflow: hidden;
   border-radius: 6px;
