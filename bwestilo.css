@@ -20084,9 +20084,12 @@ body.light-mode .bw-logbook {
 
 /* CAMBIOS SIN GUARDAR */
 .bw-dataadmin-pending-slot {
-  position: sticky;
-  bottom: 10px;
-  z-index: 5;
+  position: fixed;
+  left: 50%;
+  bottom: 14px;
+  width: min(880px, calc(100vw - 24px));
+  transform: translateX(-50%);
+  z-index: 50;
 }
 
 .bw-dataadmin-pending-slot:empty {
