@@ -14852,7 +14852,7 @@ body.light-mode .bw-logbook {
   right: 0;
   top: 0;
   height: 40px;
-  background: var(--mode-opacity-50);
+  background: color-mix(in oklab, var(--post-user) 18%, transparent);
   -webkit-mask: var(--table-wave) center / 100% 100% no-repeat;
   mask: var(--table-wave) center / 100% 100% no-repeat;
 }
@@ -16082,7 +16082,7 @@ body.light-mode .bw-logbook {
   right: 0;
   top: calc(100% + 3px);
   height: 40px;
-  background: var(--mode-opacity-50);
+  background: color-mix(in oklab, var(--post-user) 18%, transparent);
   -webkit-mask: var(--table-wave) center / 100% 100% no-repeat;
   mask: var(--table-wave) center / 100% 100% no-repeat;
 }
@@ -18388,7 +18388,7 @@ body.light-mode .bw-logbook {
   right: 0;
   top: calc(100% + 5px);
   height: 40px;
-  background: var(--mode-opacity-50);
+  background: color-mix(in oklab, var(--post-user) 18%, transparent);
   -webkit-mask: var(--search-wave) center / 100% 100% no-repeat;
   mask: var(--search-wave) center / 100% 100% no-repeat;
 }
