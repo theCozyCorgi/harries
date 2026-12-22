@@ -17186,15 +17186,6 @@ body.light-mode .bw-logbook {
    Cabecera con la imagen y el nombre | historia (izquierda) y datos en tarjetas (derecha) | frase | información adicional */
 .character-file.bw-carto-expediente {
   --mf-1: oklch(from var(--post-user, var(--group-funcionarios, #79708a)) 0.55 min(c, 0.06) h);
-  display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr);
-  grid-template-areas:
-    "front front"
-    "histsub datos"
-    "historia datos"
-    "historia frase"
-    "admin admin";
-  grid-template-rows: auto auto 1fr auto auto;
   gap: 12px;
   box-sizing: border-box;
   width: 100%;
@@ -17223,7 +17214,6 @@ body.light-mode .bw-logbook {
 
 /* cabecera: la imagen oscurecida (como la del manifiesto) y el nombre encima */
 .character-file.bw-carto-expediente .character-front {
-  grid-area: front;
   height: 280px;
   border-radius: 3px;
 }
@@ -17235,7 +17225,6 @@ body.light-mode .bw-logbook {
 }
 
 .character-file.bw-carto-expediente .character-header {
-  grid-area: front;
   position: relative;
   top: auto;
   z-index: 1;
@@ -17280,13 +17269,9 @@ body.light-mode .bw-logbook {
   color: var(--color-text-100);
 }
 
-.character-file.bw-carto-expediente .character-article > .character-sub {
-  grid-area: histsub;
-}
 
 /* historia */
 .character-file.bw-carto-expediente .character-content {
-  grid-area: historia;
   height: auto;
   max-height: 640px;
   padding: 14px 16px;
@@ -17299,7 +17284,6 @@ body.light-mode .bw-logbook {
 
 /* datos: tarjetas con la etiqueta arriba y el valor abajo, en dos columnas */
 .character-file.bw-carto-expediente .character-basic {
-  grid-area: datos;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-content: start;
@@ -17367,14 +17351,12 @@ body.light-mode .bw-logbook {
 
 /* frase con su imagen */
 .character-file.bw-carto-expediente .character-quote {
-  grid-area: frase;
   height: auto;
   min-height: 140px;
 }
 
 /* información adicional (solo autor y staff): a todo el ancho */
 .character-file.bw-carto-expediente .profile-admin {
-  grid-area: admin;
   display: flex;
   flex-flow: column;
   gap: 10px;
@@ -17472,12 +17454,6 @@ body.light-mode .bw-logbook {
 }
 
 @container (max-width: 700px) {
-  .character-file.bw-carto-expediente {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "front" "histsub" "historia" "datos" "frase" "admin";
-    padding: 12px;
-  }
-
   .character-file.bw-carto-expediente .character-header {
     font-size: 32px;
   }
@@ -17564,9 +17540,6 @@ body.light-mode .bw-logbook {
   border-radius: 4px;
 }
 
-.character-file.bw-carto-expediente .profile-admin {
-  margin: 0 22px;
-}
 
 .character-file.bw-carto-expediente .profile-admin > .character-sub.show-more {
   display: flex;
@@ -17637,20 +17610,7 @@ body.light-mode .bw-logbook {
   color: var(--mode-text-100);
 }
 
-.character-file.bw-carto-expediente {
-  grid-template-columns: minmax(220px, 0.9fr) minmax(0, 1.4fr);
-  grid-template-areas:
-    "header header"
-    "front datos"
-    "frase datos"
-    "histsub histsub"
-    "historia historia"
-    "admin admin";
-  grid-template-rows: auto auto 1fr auto auto auto;
-}
-
 .character-file.bw-carto-expediente .character-header {
-  grid-area: header;
   position: relative;
   align-items: center;
   margin-bottom: 30px;
@@ -17683,7 +17643,6 @@ body.light-mode .bw-logbook {
 }
 
 .character-file.bw-carto-expediente .character-front {
-  margin-left: 22px;
   height: 250px;
   border-radius: 6px;
 }
@@ -17692,9 +17651,6 @@ body.light-mode .bw-logbook {
   content: none;
 }
 
-.character-file.bw-carto-expediente .character-basic {
-  margin-right: 22px;
-}
 
 .character-file.bw-carto-expediente .character-quote {
   margin-left: 22px;
@@ -17702,36 +17658,8 @@ body.light-mode .bw-logbook {
   border-radius: 6px;
 }
 
-.character-file.bw-carto-expediente .character-article > .character-sub,
-.character-file.bw-carto-expediente .character-content {
-  margin: 0 22px;
-}
 
 @container (max-width: 700px) {
-  .character-file.bw-carto-expediente {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "header" "front" "datos" "frase" "histsub" "historia" "admin";
-  }
-
-  .character-file.bw-carto-expediente .character-front,
-  .character-file.bw-carto-expediente .character-basic,
-  .character-file.bw-carto-expediente .character-quote,
-  .character-file.bw-carto-expediente .character-article > .character-sub,
-  .character-file.bw-carto-expediente .character-content,
-  .character-file.bw-carto-expediente .character-header {
-    margin-left: 16px;
-    margin-right: 16px;
-  }
-
-  .character-file.bw-carto-expediente .character-header {
-    margin-left: 0;
-    margin-right: 0;
-  }
-
-  .character-file.bw-carto-expediente .profile-admin {
-    margin: 0 16px;
-  }
-
   .character-file.bw-carto-expediente .character-header {
     font-size: 30px;
   }
@@ -17765,17 +17693,6 @@ body.light-mode .bw-logbook {
   content: "Sabiduría";
 }
 
-.character-file.bw-carto-expediente {
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 2fr);
-  grid-template-areas:
-    "header header header"
-    "front datos datos"
-    "histsub histsub side"
-    "historia historia side"
-    "admin admin admin";
-  grid-template-rows: auto auto auto 1fr auto;
-}
-
 .character-file.bw-carto-expediente .character-header {
   flex-flow: row wrap;
   justify-content: center;
@@ -17799,17 +17716,11 @@ body.light-mode .bw-logbook {
   min-height: 240px;
 }
 
-.character-file.bw-carto-expediente .character-article > .character-sub,
-.character-file.bw-carto-expediente .character-content {
-  margin: 0 0 0 22px;
-}
 
 .character-file.bw-carto-expediente .bw-exp-side {
-  grid-area: side;
   display: flex;
   flex-flow: column;
   gap: 8px;
-  margin-right: 22px;
 }
 
 .character-file.bw-carto-expediente .bw-exp-side .character-quote {
@@ -17862,29 +17773,8 @@ body.light-mode .bw-logbook {
 }
 
 @container (max-width: 700px) {
-  .character-file.bw-carto-expediente {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "header" "front" "datos" "histsub" "historia" "side" "admin";
-  }
-
-  .character-file.bw-carto-expediente .character-article > .character-sub,
-  .character-file.bw-carto-expediente .character-content,
-  .character-file.bw-carto-expediente .bw-exp-side {
-    margin-left: 16px;
-    margin-right: 16px;
-  }
-
   .character-file.bw-carto-expediente .character-header {
     font-size: 28px;
-  }
-
-  .character-file.bw-carto-expediente .character-basic {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .character-file.bw-carto-expediente .character-front {
-    min-height: 200px;
-    margin: 0 16px;
   }
 }
 
@@ -18047,13 +17937,7 @@ body.light-mode .bw-logbook {
   color: var(--post-user);
 }
 
-.character-file.bw-carto-expediente .character-article > .character-sub {
-  margin-right: 14px;
-}
-
 .character-file.bw-carto-expediente .bw-exp-side {
-  height: 0;
-  min-height: 100%;
   overflow: hidden;
 }
 
@@ -18151,17 +18035,8 @@ body.light-mode .bw-logbook {
 }
 
 @container (max-width: 700px) {
-  .character-file.bw-carto-expediente .bw-exp-side {
-    height: auto;
-    min-height: 0;
-  }
-
   .character-file.bw-carto-expediente .character-attributes {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .character-file.bw-carto-expediente .character-article > .character-sub {
-    margin-right: 16px;
   }
 }
 
@@ -18203,9 +18078,6 @@ body.light-mode .bw-logbook {
   color: var(--exp-accent);
 }
 
-.character-file.bw-carto-expediente .character-content {
-  margin-right: 14px;
-}
 
 .character-file.bw-carto-expediente .bw-exp-group {
   display: flex;
@@ -18230,9 +18102,6 @@ body.light-mode .bw-logbook {
 }
 
 @container (max-width: 700px) {
-  .character-file.bw-carto-expediente .character-content {
-    margin-right: 16px;
-  }
 
   .character-file.bw-carto-expediente .bw-exp-extra {
     grid-template-columns: minmax(0, 1fr);
@@ -18311,6 +18180,68 @@ body.light-mode .bw-logbook {
   .character-file.bw-carto-expediente .bw-exp-familia {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* expediente: armado en flex, cada par baja a una columna cuando no entran dos cajas de 280px */
+.character-file.bw-carto-expediente {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 10px;
+  padding: 0 22px 24px;
+}
+
+.character-file.bw-carto-expediente .character-header,
+.character-file.bw-carto-expediente .character-front,
+.character-file.bw-carto-expediente .character-basic,
+.character-file.bw-carto-expediente .character-article > .character-sub,
+.character-file.bw-carto-expediente .character-content,
+.character-file.bw-carto-expediente .bw-exp-side,
+.character-file.bw-carto-expediente .profile-admin {
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+}
+
+.character-file.bw-carto-expediente .character-header {
+  order: 0;
+  flex: 1 1 100%;
+  margin: 0 -22px 17px;
+}
+
+.character-file.bw-carto-expediente .character-front {
+  order: 1;
+  flex: 2 1 280px;
+  min-height: 240px;
+}
+
+.character-file.bw-carto-expediente .character-basic {
+  order: 2;
+  flex: 3 1 280px;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}
+
+.character-file.bw-carto-expediente .character-article > .character-sub {
+  order: 3;
+  flex: 1 1 100%;
+}
+
+.character-file.bw-carto-expediente .character-content {
+  order: 4;
+  flex: 3 1 280px;
+}
+
+.character-file.bw-carto-expediente .bw-exp-side {
+  order: 5;
+  flex: 2 1 280px;
+  height: auto;
+  min-height: 0;
+  max-height: 420px;
+}
+
+.character-file.bw-carto-expediente .profile-admin {
+  order: 6;
+  flex: 1 1 100%;
 }
 
 /* búsquedas de cartography */
