@@ -21036,6 +21036,14 @@ body.light-mode .bw-logbook {
   --gift-dark: oklch(from var(--post-user) .24 min(c, .05) h);
 }
 
+.bw-gifts.bw-table .rol-data {
+  background: none;
+}
+
+.bw-gifts.bw-table .rol-content {
+  background: color-mix(in oklab, var(--post-user) 14%, var(--mode-back-100));
+}
+
 .bw-gifts br {
   display: none;
 }
@@ -21080,7 +21088,7 @@ body.light-mode .bw-logbook {
 
 .bw-gifts .gift-box:nth-of-type(5n+3) {
   --box: oklch(from var(--post-user) .56 max(c, .05) h);
-  --ribbon: oklch(from var(--post-user) .3 clamp(.05, c, .065) calc(h + 180));
+  --ribbon: oklch(from var(--post-user) .88 clamp(.05, c, .065) calc(h + 180));
 }
 
 .bw-gifts .gift-box:nth-of-type(5n+4) {
@@ -21091,6 +21099,32 @@ body.light-mode .bw-logbook {
 .bw-gifts .gift-box:nth-of-type(5n+5) {
   --box: oklch(from var(--post-user) .5 max(c, .07) calc(h - 50));
   --ribbon: oklch(from var(--post-user) .88 clamp(.05, c, .065) calc(h + 180));
+}
+
+/* moños en modo claro */
+.light-mode .bw-gifts .gift-box {
+  --box: oklch(from var(--post-user) .32 max(c, .05) h);
+  --ribbon: oklch(from var(--post-user) .66 clamp(.09, c, .11) calc(h + 180));
+}
+
+.light-mode .bw-gifts .gift-box:nth-of-type(5n+2) {
+  --box: oklch(from var(--post-user) .42 max(c, .075) calc(h + 180));
+  --ribbon: oklch(from var(--post-user) .67 clamp(.08, c, .11) h);
+}
+
+.light-mode .bw-gifts .gift-box:nth-of-type(5n+3) {
+  --box: oklch(from var(--post-user) .56 max(c, .05) h);
+  --ribbon: oklch(from var(--post-user) .3 clamp(.05, c, .065) calc(h + 180));
+}
+
+.light-mode .bw-gifts .gift-box:nth-of-type(5n+4) {
+  --box: oklch(from var(--post-user) .38 max(c, .07) calc(h + 50));
+  --ribbon: oklch(from var(--post-user) .67 clamp(.08, c, .11) h);
+}
+
+.light-mode .bw-gifts .gift-box:nth-of-type(5n+5) {
+  --box: oklch(from var(--post-user) .4 max(c, .07) calc(h - 50));
+  --ribbon: oklch(from var(--post-user) .67 clamp(.09, c, .11) calc(h + 180));
 }
 
 .bw-gifts .gift-box > summary {
@@ -21162,11 +21196,6 @@ body.light-mode .bw-logbook {
   text-align: center;
   overflow-wrap: anywhere;
   box-shadow: 0 2px 4px rgb(0 0 0 / 30%);
-}
-
-.bw-gifts .gift-tag i {
-  margin-right: 7px;
-  font-size: 12px;
 }
 
 /* caja abierta */
@@ -21354,6 +21383,14 @@ body.light-mode .bw-logbook {
   margin-top: auto;
   padding-top: 18px;
   font: 400 13px / 1.6 var(--font-primary);
+}
+
+.bw-gifts .card-note {
+  width: 100%;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgb(255 255 255 / 25%);
+  font: 400 12px / 1.5 var(--font-primary);
 }
 
 .bw-gifts .card-detail > span {
